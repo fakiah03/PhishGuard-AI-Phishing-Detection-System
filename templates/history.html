@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Scan History</h2>
+    <p>Search, filter, inspect, delete, or export past security scan records stored in SQLite.</p>
+  </div>
+  <div class="btn-row">
+    <button type="button" class="btn btn-secondary" id="exportCsvBtn">
+      <i data-lucide="download"></i> Export CSV
+    </button>
+    <a href="{{ url_for('pages.url_scanner') }}" class="btn btn-primary">
+      <i data-lucide="plus"></i> New Scan
+    </a>
+  </div>
+</div>
+
+<div class="card">
+  <div class="filter-bar">
+    <input
+      type="text"
+      id="historySearch"
+      class="form-input"
+      placeholder="Search URL, prediction, or SHA-256 hash..."
+    />
+    <select id="historyType" class="form-select" aria-label="Filter by scan type">
+      <option value="">All Types</option>
+      <option value="url">URL</option>
+      <option value="email">Email</option>
+      <option value="message">Message</option>
+    </select>
+    <select id="historyRisk" class="form-select" aria-label="Filter by risk level">
+      <option value="">All Risk Levels</option>
+      <option value="Low">Low Risk</option>
+      <option value="Moderate">Moderate Risk</option>
+      <option value="High">High Risk</option>
+    </select>
+    <input type="date" id="historyDateFrom" class="form-input" title="From Date" aria-label="From Date" />
+    <input type="date" id="historyDateTo" class="form-input" title="To Date" aria-label="To Date" />
+    <button type="button" class="btn btn-secondary" id="historyResetBtn">Reset</button>
+  </div>
+
+  <div id="historyTableContainer">
+    <div class="empty-state">Loading scan history...</div>
+  </div>
+</div>
+{% endblock %}

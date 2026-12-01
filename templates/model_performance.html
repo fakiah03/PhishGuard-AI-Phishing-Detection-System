@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Model Performance &amp; Evaluation</h2>
+    <p>Actual held-out test set metrics generated directly by the reproducible scikit-learn training pipeline.</p>
+  </div>
+</div>
+
+<div id="metricsRoot">
+  <div class="card">
+    <div class="empty-state">Loading actual model evaluation metrics...</div>
+  </div>
+</div>
+{% endblock %}

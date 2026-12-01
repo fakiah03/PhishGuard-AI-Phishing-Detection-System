@@ -1,0 +1,145 @@
+{
+  "generated_at": "2026-12-01T07:08:22.611635+00:00",
+  "model_version": "1.0.0",
+  "url_model": {
+    "selected_model": "Calibrated Random Forest",
+    "base_model": "Random Forest",
+    "version": "1.0.0",
+    "trained_at": "2026-12-01T07:07:28.923023+00:00",
+    "metrics": {
+      "accuracy": 0.8933,
+      "precision": 0.8974,
+      "recall": 0.888,
+      "f1_score": 0.8927,
+      "roc_auc": 0.9606,
+      "confusion_matrix": {
+        "tn": 1027,
+        "fp": 116,
+        "fn": 128,
+        "tp": 1015
+      }
+    },
+    "model_comparison": {
+      "Logistic Regression": {
+        "accuracy": 0.8285,
+        "precision": 0.8736,
+        "recall": 0.7682,
+        "f1_score": 0.8175,
+        "roc_auc": 0.9108,
+        "confusion_matrix": {
+          "tn": 1016,
+          "fp": 127,
+          "fn": 265,
+          "tp": 878
+        }
+      },
+      "Random Forest": {
+        "accuracy": 0.8955,
+        "precision": 0.8979,
+        "recall": 0.8924,
+        "f1_score": 0.8951,
+        "roc_auc": 0.9606,
+        "confusion_matrix": {
+          "tn": 1027,
+          "fp": 116,
+          "fn": 123,
+          "tp": 1020
+        }
+      }
+    },
+    "dataset": {
+      "name": "Web Page Phishing Detection Dataset (Hannousse & Yahiouche / pirocheto/phishing-url)",
+      "license": "CC BY 4.0",
+      "raw_records": 11430,
+      "deduplicated_records": 11427,
+      "used_records": 11427,
+      "train_size": 9141,
+      "test_size": 2286,
+      "class_distribution": {
+        "legitimate": 5715,
+        "phishing": 5712
+      }
+    },
+    "known_limitations": [
+      "Analyzes static lexical URL characteristics only; does not inspect live webpage DOM, SSL certificate issuer, or DNS age.",
+      "Newly registered phishing domains with clean lexical structure may score lower risk.",
+      "URL shorteners hide the destination domain and require caution regardless of lexical score."
+    ]
+  },
+  "text_model": {
+    "selected_model": "Calibrated Logistic Regression (TF-IDF)",
+    "base_model": "Logistic Regression (TF-IDF)",
+    "version": "1.0.0",
+    "trained_at": "2026-12-01T07:08:21.741095+00:00",
+    "metrics": {
+      "accuracy": 0.9704,
+      "precision": 0.9591,
+      "recall": 0.9462,
+      "f1_score": 0.9526,
+      "roc_auc": 0.9945,
+      "confusion_matrix": {
+        "tn": 3028,
+        "fp": 57,
+        "fn": 76,
+        "tp": 1337
+      }
+    },
+    "model_comparison": {
+      "Logistic Regression (TF-IDF)": {
+        "accuracy": 0.9724,
+        "precision": 0.9523,
+        "recall": 0.9604,
+        "f1_score": 0.9563,
+        "roc_auc": 0.9949,
+        "confusion_matrix": {
+          "tn": 3017,
+          "fp": 68,
+          "fn": 56,
+          "tp": 1357
+        }
+      },
+      "Random Forest (TF-IDF)": {
+        "accuracy": 0.9586,
+        "precision": 0.9616,
+        "recall": 0.9045,
+        "f1_score": 0.9322,
+        "roc_auc": 0.9892,
+        "confusion_matrix": {
+          "tn": 3034,
+          "fp": 51,
+          "fn": 135,
+          "tp": 1278
+        }
+      }
+    },
+    "dataset": {
+      "name": "Combined Phishing Email + UCI SMS Spam Collection",
+      "sources": [
+        {
+          "name": "UCI SMS Spam Collection (#228)",
+          "license": "CC BY 4.0",
+          "raw_records": 5572
+        },
+        {
+          "name": "Phishing Email Dataset (HuggingFace zefang-liu/phishing-email-dataset)",
+          "license": "LGPL-3.0",
+          "raw_records": 18650
+        }
+      ],
+      "raw_records": 24222,
+      "deduplicated_records": 22487,
+      "used_records": 22487,
+      "train_size": 17989,
+      "test_size": 4498,
+      "class_distribution": {
+        "legitimate": 15425,
+        "phishing_or_scam": 7062
+      }
+    },
+    "known_limitations": [
+      "Trained primarily on English-language emails and SMS messages; Malay or other languages are not yet supported until labeled training data is added.",
+      "Highly tailored spear-phishing messages without typical scam vocabulary may receive lower probability scores.",
+      "Marketing newsletters with urgent promotions can occasionally trigger moderate-risk warnings."
+    ]
+  }
+}

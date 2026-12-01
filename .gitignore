@@ -1,0 +1,31 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+
+# Environment & Secrets
+.env
+*.db
+*.sqlite
+*.sqlite3
+instance/
+
+# ML large raw downloads & trained binaries (reproducible via ml/download_datasets.py & ml/train_models.py)
+datasets/raw/
+datasets/processed/
+models/*.joblib
+
+# Testing & IDE
+.pytest_cache/
+.coverage
+htmlcov/
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

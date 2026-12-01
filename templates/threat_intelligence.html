@@ -1,0 +1,104 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Threat Intelligence &amp; Security Awareness</h2>
+    <p>Practical defensive guidance to recognize phishing, social engineering, and online scams.</p>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="book-open"></i> What Is Phishing?</h3>
+    </div>
+    <p style="color: var(--text-secondary); margin-top: 0;">
+      Phishing is a cyberattack technique where adversaries impersonate trusted institutions—such as banks, employers, cloud providers, or government agencies—to trick targets into revealing passwords, one-time passcodes (OTPs), payment details, or installing malware.
+    </p>
+    <p style="color: var(--text-secondary); margin-bottom: 0;">
+      Modern phishing spans email, SMS (<strong>smishing</strong>), voice calls (<strong>vishing</strong>), messaging apps like WhatsApp/Telegram, and QR codes (<strong>quishing</strong>).
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="users"></i> Social Engineering Tactics</h3>
+    </div>
+    <ul class="rec-list">
+      <li><strong>Manufactured Urgency:</strong> "Account suspended in 24 hours" pressures victims to click before verifying.</li>
+      <li><strong>Authority Impersonation:</strong> Pretending to be IT support, HR, tax authorities, or bank fraud teams.</li>
+      <li><strong>Fear &amp; Scarcity:</strong> Claiming unauthorized transactions, legal notices, or expiring rewards.</li>
+      <li><strong>Greed &amp; Lures:</strong> Fake high-paying remote jobs, lottery wins, or unexpected refunds.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="grid-3">
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="link-2"></i> Common Phishing Techniques</h3>
+    </div>
+    <ul class="rec-list">
+      <li><strong>Lookalike Domains:</strong> Adding hyphens or brand names in subdomains (e.g., <code>paypal-login.security-check.xyz</code>).</li>
+      <li><strong>Homograph / Punycode:</strong> Substituting visually similar Unicode characters (<code>xn--</code>).</li>
+      <li><strong>Shortened URLs:</strong> Hiding malicious destinations behind link shorteners.</li>
+      <li><strong>Credential Harvesting Pages:</strong> Cloned login forms hosted on HTTPS to appear legitimate.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="search-check"></i> How to Spot Suspicious Messages</h3>
+    </div>
+    <ul class="rec-list">
+      <li>Check the actual sender domain—not just the display name.</li>
+      <li>Hover over links (or paste them into the URL Scanner) to inspect the true root domain before clicking.</li>
+      <li>Watch for requests for passwords, PINs, OTP/TAC codes, or gift card/crypto payments.</li>
+      <li>Be skeptical of unsolicited attachments (<code>.html</code>, <code>.zip</code>, macro-enabled docs).</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <h3 class="card-title"><i data-lucide="shield-check"></i> Protecting Personal Information</h3>
+    </div>
+    <ul class="rec-list">
+      <li>Enable phishing-resistant <strong>MFA</strong> (authenticator apps or passkeys) on email and banking accounts.</li>
+      <li>Use a password manager—it will refuse to autofill credentials on lookalike domains.</li>
+      <li>Keep browsers, operating systems, and mobile apps updated.</li>
+      <li>Never reuse the same password across work, email, and financial services.</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h3 class="card-title"><i data-lucide="life-buoy"></i> What to Do After Clicking a Suspicious Link</h3>
+      <p class="card-subtitle">Immediate incident response checklist if you suspect exposure</p>
+    </div>
+  </div>
+  <div class="grid-4" style="margin-bottom: 0;">
+    <div class="feature-box">
+      <div class="badge badge-high" style="margin-bottom: 8px;">Step 1</div>
+      <div style="font-weight: 600; margin-bottom: 4px;">Stop &amp; Disconnect</div>
+      <div style="font-size: 12.5px; color: var(--text-secondary);">Close the tab immediately. Do not enter any data or allow browser notifications/downloads.</div>
+    </div>
+    <div class="feature-box">
+      <div class="badge badge-moderate" style="margin-bottom: 8px;">Step 2</div>
+      <div style="font-weight: 600; margin-bottom: 4px;">Rotate Credentials</div>
+      <div style="font-size: 12.5px; color: var(--text-secondary);">If you typed a password, change it immediately from a clean device and revoke active sessions.</div>
+    </div>
+    <div class="feature-box">
+      <div class="badge badge-info" style="margin-bottom: 8px;">Step 3</div>
+      <div style="font-weight: 600; margin-bottom: 4px;">Notify Your Bank / IT</div>
+      <div style="font-size: 12.5px; color: var(--text-secondary);">Alert your bank if financial or OTP details were shared, and notify IT security for work accounts.</div>
+    </div>
+    <div class="feature-box">
+      <div class="badge badge-low" style="margin-bottom: 8px;">Step 4</div>
+      <div style="font-weight: 600; margin-bottom: 4px;">Scan &amp; Monitor</div>
+      <div style="font-size: 12.5px; color: var(--text-secondary);">Run a full antivirus scan if a file downloaded, and monitor account statements for unusual activity.</div>
+    </div>
+  </div>
+</div>
+{% endblock %}

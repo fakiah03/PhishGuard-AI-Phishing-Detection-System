@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>URL Phishing Scanner</h2>
+    <p>Analyze lexical URL patterns statically with machine learning—PhishGuard AI never visits or fetches submitted links.</p>
+  </div>
+</div>
+
+{% if not system_status.url_model_ready %}
+<div class="alert alert-warning">
+  <i data-lucide="alert-triangle"></i>
+  <div>
+    <strong>URL Model Not Loaded:</strong> Run <code>python -m ml.download_datasets</code> and <code>python -m ml.train_models</code> to train the URL classifier before scanning.
+  </div>
+</div>
+{% endif %}
+
+<div class="card" style="margin-bottom: 20px;">
+  <form id="urlScanForm" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="urlInput">Target URL to Inspect</label>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <input
+          type="text"
+          id="urlInput"
+          name="url"
+          class="form-input"
+          style="flex: 1; min-width: 260px;"
+          placeholder="e.g., https://example.com/login or http://192.168.1.10/verify-account"
+          autocomplete="off"
+          required
+        />
+        <button type="submit" class="btn btn-primary" id="urlScanBtn">
+          <i data-lucide="shield-search"></i>
+          <span>Analyze URL</span>
+        </button>
+      </div>
+      <div class="form-help">
+        Static lexical inspection only (length, subdomains, IP hosts, keywords, encoding, TLD, entropy). HTTPS alone is never treated as proof that a site is safe.
+      </div>
+      <div class="sample-chips">
+        <span style="font-size: 12px; color: var(--text-muted); align-self: center;">Try sample:</span>
+        <button type="button" class="chip" data-fill-target="urlInput" data-fill-value="https://www.github.com/scikit-learn/scikit-learn">Benign GitHub URL</button>
+        <button type="button" class="chip" data-fill-target="urlInput" data-fill-value="http://192.168.0.45/paypal-secure/login.php?verify=account">IP + Brand Phishing URL</button>
+        <button type="button" class="chip" data-fill-target="urlInput" data-fill-value="https://secure-account-update-verify.apple-id-support.xyz/confirm%20login">Lookalike HTTPS URL</button>
+      </div>
+    </div>
+  </form>
+  <div id="urlErrorBox" class="alert alert-error hidden"></div>
+</div>
+
+<div id="urlResultContainer" class="hidden"></div>
+{% endblock %}

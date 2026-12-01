@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Email Phishing Detector</h2>
+    <p>Analyze email text for urgency, impersonation, credential harvesting, financial lures, and suspicious links using TF-IDF &amp; ML.</p>
+  </div>
+</div>
+
+{% if not system_status.text_model_ready %}
+<div class="alert alert-warning">
+  <i data-lucide="alert-triangle"></i>
+  <div>
+    <strong>Text Model Not Loaded:</strong> Run <code>python -m ml.download_datasets</code> and <code>python -m ml.train_models</code> to train the NLP classifier.
+  </div>
+</div>
+{% endif %}
+
+<div class="alert alert-info">
+  <i data-lucide="lock"></i>
+  <div>
+    <strong>Privacy Protection Active:</strong> By default, raw email bodies are analyzed in memory and redacted before saving scan history (only a SHA-256 hash and metadata are stored).
+  </div>
+</div>
+
+<div class="card" style="margin-bottom: 20px;">
+  <form id="emailScanForm" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="emailSubject">Email Subject (Optional)</label>
+      <input
+        type="text"
+        id="emailSubject"
+        class="form-input"
+        placeholder="e.g., URGENT: Action required — your account will be suspended"
+      />
+    </div>
+    <div class="form-group">
+      <label class="form-label" for="emailContent">Email Body</label>
+      <textarea
+        id="emailContent"
+        class="form-textarea"
+        placeholder="Paste the suspicious email text here (never executed)..."
+        required
+      ></textarea>
+      <div class="sample-chips">
+        <span style="font-size: 12px; color: var(--text-muted); align-self: center;">Try sample:</span>
+        <button
+          type="button"
+          class="chip"
+          data-fill-subject="Quarterly Project Sync Notes"
+          data-fill-body="Hi team, thanks for joining today's sprint review. I have uploaded the slide deck to our shared workspace. Let me know if you have any feedback before Friday."
+          data-email-sample="1"
+        >Legitimate Work Email</button>
+        <button
+          type="button"
+          class="chip"
+          data-fill-subject="URGENT: Your PayPal account has been suspended"
+          data-fill-body="Dear Customer, We detected unauthorized login activity on your account. You must verify your identity within 24 hours or your account will be permanently locked. Click http://bit.ly/verify-paypal-now and confirm your password and credit card details immediately."
+          data-email-sample="1"
+        >Phishing Account Alert</button>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary" id="emailScanBtn">
+        <i data-lucide="mail-search"></i>
+        <span>Analyze Email</span>
+      </button>
+      <button type="button" class="btn btn-secondary" id="emailClearBtn">Clear</button>
+    </div>
+  </form>
+  <div id="emailErrorBox" class="alert alert-error hidden" style="margin-top: 14px;"></div>
+</div>
+
+<div id="emailResultContainer" class="hidden"></div>
+{% endblock %}

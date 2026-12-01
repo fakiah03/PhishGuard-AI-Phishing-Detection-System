@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="csrf-token" content="{{ csrf_token() }}" />
+  <title>{{ page_title | default('PhishGuard AI') }} — PhishGuard AI</title>
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='img/logo.svg') }}" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}" />
+  <script src="https://unpkg.com/lucide@0.469.0/dist/umd/lucide.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js" defer></script>
+</head>
+<body data-page="{{ active_page }}">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <img src="{{ url_for('static', filename='img/logo.svg') }}" alt="PhishGuard AI Logo" />
+        <div class="brand-text">
+          <span class="brand-name">PhishGuard AI</span>
+          <span class="brand-sub">Phishing Defense Suite</span>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Main navigation">
+        <div class="nav-section-title">Monitoring</div>
+        <a href="{{ url_for('pages.overview') }}" class="nav-link {% if active_page == 'overview' %}active{% endif %}">
+          <i data-lucide="layout-dashboard"></i>
+          <span class="nav-label">Overview</span>
+        </a>
+
+        <div class="nav-section-title">Scanners</div>
+        <a href="{{ url_for('pages.url_scanner') }}" class="nav-link {% if active_page == 'url_scanner' %}active{% endif %}">
+          <i data-lucide="link-2"></i>
+          <span class="nav-label">URL Scanner</span>
+        </a>
+        <a href="{{ url_for('pages.email_scanner') }}" class="nav-link {% if active_page == 'email_scanner' %}active{% endif %}">
+          <i data-lucide="mail-warning"></i>
+          <span class="nav-label">Email Scanner</span>
+        </a>
+        <a href="{{ url_for('pages.message_scanner') }}" class="nav-link {% if active_page == 'message_scanner' %}active{% endif %}">
+          <i data-lucide="message-square-warning"></i>
+          <span class="nav-label">Message Scanner</span>
+        </a>
+
+        <div class="nav-section-title">Intelligence &amp; Ops</div>
+        <a href="{{ url_for('pages.scan_history') }}" class="nav-link {% if active_page == 'history' %}active{% endif %}">
+          <i data-lucide="history"></i>
+          <span class="nav-label">Scan History</span>
+        </a>
+        <a href="{{ url_for('pages.threat_intelligence') }}" class="nav-link {% if active_page == 'threat_intelligence' %}active{% endif %}">
+          <i data-lucide="shield-alert"></i>
+          <span class="nav-label">Threat Intelligence</span>
+        </a>
+        <a href="{{ url_for('pages.model_performance') }}" class="nav-link {% if active_page == 'model_performance' %}active{% endif %}">
+          <i data-lucide="activity"></i>
+          <span class="nav-label">Model Performance</span>
+        </a>
+        <a href="{{ url_for('pages.settings_page') }}" class="nav-link {% if active_page == 'settings' %}active{% endif %}">
+          <i data-lucide="settings"></i>
+          <span class="nav-label">Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-footer-text">
+          Defensive &amp; Educational Use Only.<br />
+          URLs are never visited automatically.
+        </div>
+      </div>
+    </aside>
+
+    <div class="main-wrapper">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn" id="sidebarToggle" aria-label="Toggle sidebar" title="Toggle sidebar">
+            <i data-lucide="panel-left"></i>
+          </button>
+          <h1 class="topbar-title">{{ page_title }}</h1>
+        </div>
+        <div class="topbar-right">
+          {% set models_ok = system_status.url_model_ready and system_status.text_model_ready %}
+          <div class="status-pill" id="systemStatusPill" title="Machine Learning Engine Status">
+            <span class="status-dot {% if not models_ok %}degraded{% endif %}"></span>
+            <span>{% if models_ok %}ML Engine Ready{% else %}Models Pending{% endif %}</span>
+          </div>
+          <button type="button" class="icon-btn" id="themeToggle" aria-label="Toggle color theme" title="Toggle Dark/Light Theme">
+            <i data-lucide="sun" id="themeIcon"></i>
+          </button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% block content %}{% endblock %}
+      </main>
+
+      <footer class="app-footer">
+        <span><strong>Privacy Notice:</strong> Raw email and message content is not stored in the database by default. Submitted URLs are analyzed statically without visiting them.</span>
+        <span>PhishGuard AI v1.0 &bull; Probabilistic ML predictions are not a guarantee of safety.</span>
+      </footer>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

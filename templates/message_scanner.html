@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="page-header">
+  <div>
+    <h2>Scam Message Detector</h2>
+    <p>Inspect SMS, WhatsApp, and chat messages for financial scams, fake job offers, prize lures, and verification traps.</p>
+  </div>
+</div>
+
+{% if not system_status.text_model_ready %}
+<div class="alert alert-warning">
+  <i data-lucide="alert-triangle"></i>
+  <div>
+    <strong>Text Model Not Loaded:</strong> Run <code>python -m ml.download_datasets</code> and <code>python -m ml.train_models</code> to train the NLP classifier.
+  </div>
+</div>
+{% endif %}
+
+<div class="alert alert-info">
+  <i data-lucide="globe"></i>
+  <div>
+    <strong>Language Scope:</strong> Currently trained and evaluated on English-language SMS and phishing datasets. Malay language support will be added once a verified open-licensed labeled Malay scam dataset is integrated.
+  </div>
+</div>
+
+<div class="card" style="margin-bottom: 20px;">
+  <form id="messageScanForm" novalidate>
+    <div class="form-group">
+      <label class="form-label" for="messageContent">SMS / WhatsApp / Chat Message</label>
+      <textarea
+        id="messageContent"
+        class="form-textarea"
+        placeholder="Paste the suspicious text message here..."
+        required
+      ></textarea>
+      <div class="sample-chips">
+        <span style="font-size: 12px; color: var(--text-muted); align-self: center;">Try sample:</span>
+        <button
+          type="button"
+          class="chip"
+          data-fill-target="messageContent"
+          data-fill-value="Hey! Are we still meeting at 6pm near the library for our group assignment?"
+        >Normal Friend SMS</button>
+        <button
+          type="button"
+          class="chip"
+          data-fill-target="messageContent"
+          data-fill-value="CONGRATULATIONS! Your mobile number won a FREE $1000 gift card! Claim your prize now at http://claim-winner-bonus.xyz and reply with your bank account details."
+        >Fake Prize Scam</button>
+        <button
+          type="button"
+          class="chip"
+          data-fill-target="messageContent"
+          data-fill-value="URGENT part-time job offer! Work from home and earn $300 daily income. Contact us on Telegram immediately and pay a small processing fee to activate your account."
+        >Fake Job Offer Scam</button>
+      </div>
+    </div>
+    <div class="btn-row">
+      <button type="submit" class="btn btn-primary" id="messageScanBtn">
+        <i data-lucide="message-square-warning"></i>
+        <span>Analyze Message</span>
+      </button>
+      <button type="button" class="btn btn-secondary" id="messageClearBtn">Clear</button>
+    </div>
+  </form>
+  <div id="messageErrorBox" class="alert alert-error hidden" style="margin-top: 14px;"></div>
+</div>
+
+<div id="messageResultContainer" class="hidden"></div>
+{% endblock %}
